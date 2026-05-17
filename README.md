@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nutricopilot
 
-## Getting Started
+Next.js + TypeScript app scaffolded following the [bulletproof-react](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md) project structure, adapted for the Next.js App Router.
 
-First, run the development server:
+## Project structure
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+src/
+├── app/         # Next.js App Router routes, layouts, providers
+├── assets/      # Static files (images, fonts)
+├── components/  # Shared components (ui, layouts)
+├── config/      # Global config + env vars
+├── features/    # Feature-based modules (primary code organization)
+│   └── <feature>/
+│       ├── api/
+│       ├── components/
+│       ├── hooks/
+│       ├── stores/
+│       ├── types/
+│       └── utils/
+├── hooks/       # Shared hooks
+├── lib/         # Preconfigured external libraries (api client, etc.)
+├── stores/      # Global state stores
+├── testing/     # Test utilities and mocks
+├── types/       # Shared TypeScript types
+└── utils/       # Shared utility functions
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Architectural rules
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Code flows in one direction: `shared -> features -> app`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Shared modules (`components`, `hooks`, `lib`, `utils`, etc.) must not import from `features` or `app`.
+- `features/*` must not import from `app`; avoid cross-feature imports — compose features at the `app/` layer.
 
-## Learn More
+Boundaries are enforced via `eslint-plugin-import` `no-restricted-paths` in `eslint.config.mjs`.
 
-To learn more about Next.js, take a look at the following resources:
+## Getting started
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+cp .env.example .env.local
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000).
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — start the dev server
+- `npm run build` — production build
+- `npm run lint` — run ESLint
+# nutri-copilot
